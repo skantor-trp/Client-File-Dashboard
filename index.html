@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Case Dashboard - Emilio C.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f4f2ee;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .dashboard-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e3dd;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .client-name {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1f1f1f;
+        }
+
+        .case-number {
+            font-size: 16px;
+            color: #ab6b48;
+            font-weight: 600;
+            background: #f9f4f0;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #f0e8df;
+            color: #6b5840;
+        }
+
+        .charge-badge {
+            background: #f9e8e8;
+            color: #991b1b;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #6b5840;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #1f1f1f;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e3dd;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f1f1f;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 3px;
+            height: 20px;
+            background: #ab6b48;
+            border-radius: 2px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e3dd;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: #6b5840;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 13px;
+            color: #1f1f1f;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .family-member {
+            background: #faf8f5;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 3px solid #ab6b48;
+        }
+
+        .family-member:last-child {
+            margin-bottom: 0;
+        }
+
+        .family-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f1f1f;
+            margin-bottom: 4px;
+        }
+
+        .family-detail {
+            font-size: 12px;
+            color: #4a4a4a;
+            margin-bottom: 3px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -19px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ab6b48;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #ab6b48;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 16px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: #e5e3dd;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: #ab6b48;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-content {
+            font-size: 13px;
+            color: #4a4a4a;
+            line-height: 1.5;
+        }
+
+        .timeline-time {
+            font-size: 11px;
+            color: #8a8a8a;
+            margin-top: 3px;
+        }
+
+        .requirement-item {
+            background: #faf8f5;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .requirement-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .requirement-text {
+            font-size: 13px;
+            color: #1f1f1f;
+            font-weight: 500;
+        }
+
+        .requirement-due {
+            font-size: 11px;
+            color: #ab6b48;
+            font-weight: 600;
+            background: #f9f4f0;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+
+        .court-date {
+            background: #ab6b48;
+            color: white;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .court-date-value {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .court-date-label {
+            font-size: 12px;
+            opacity: 0.95;
+        }
+
+        .wide-card {
+            grid-column: 1 / -1;
+        }
+
+        .intake-note {
+            background: #faf8f5;
+            border-left: 3px solid #ab6b48;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #1f1f1f;
+        }
+
+        .section-divider {
+            margin: 8px 0;
+            padding: 6px 0;
+        }
+
+        .expand-btn {
+            background: #ab6b48;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .expand-btn:hover {
+            background: #8b5a3c;
+        }
+
+        .timeline-hidden {
+            display: none;
+        }
+
+        @media (max-width: 1400px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <div class="client-name">Emilio C.</div>
+                    <div style="margin-top: 10px;">
+                        <span class="case-number">Juvenile Justice</span>
+                        <span class="case-number" style="margin-left: 10px;">J25-00516</span>
+                        <span class="status-badge" style="margin-left: 10px;">Home Supervision</span>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 14px; color: #4a4a4a;">
+                        <strong>Sustained Charges:</strong> PC 459 - 2nd Degree Burglary (F)
+                    </div>
+                </div>
+                <div>
+                    <span class="status-badge" style="background: #d4edda; color: #155724; font-size: 14px; padding: 8px 16px;">Active</span>
+                </div>
+            </div>
+
+            <div class="header-info">
+                <div class="info-item">
+                    <div class="info-label">Date of Birth</div>
+                    <div class="info-value">••/••/•••• (Age 16)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Gender</div>
+                    <div class="info-value">Male</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Contact</div>
+                    <div class="info-value">•••-•••-••••</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">emilioc***@gmail.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Address</div>
+                    <div class="info-value">Richmond, CA 94806</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Dependency Status</div>
+                    <div class="info-value">DNA</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- First Row: Legal Representation, Court Information, Probation, Upcoming Court Dates -->
+        <div class="grid">
+            <!-- Legal Representation -->
+            <div class="card">
+                <div class="card-title">Legal Representation</div>
+                <div class="detail-row">
+                    <span class="detail-label">Attorney</span>
+                    <span class="detail-value">Karina J.</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Office</span>
+                    <span class="detail-value">KJ Law</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">•••-•••-••••</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b5051545355485455575a4c7b544e4f5754545015585456">[email&#160;protected]</a></span>
+                </div>
+            </div>
+
+            <!-- Court Information -->
+            <div class="card">
+                <div class="card-title">Court Information</div>
+                <div class="detail-row">
+                    <span class="detail-label">Court</span>
+                    <span class="detail-value">Contra Costa Superior</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Location</span>
+                    <span class="detail-value">Walnut Creek, CA</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Department</span>
+                    <span class="detail-value">33</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Judge</span>
+                    <span class="detail-value">Shara B.</span>
+                </div>
+            </div>
+
+            <!-- Probation -->
+            <div class="card">
+                <div class="card-title">Probation</div>
+                <div style="font-size: 12px; color: #6b5840; font-weight: 600; margin-bottom: 10px;">OFFICER</div>
+                <div class="detail-row">
+                    <span class="detail-label">DPO</span>
+                    <span class="detail-value">Maria P.</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">•••-•••-••••</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Supervisor</span>
+                    <span class="detail-value">•••-•••-••••</span>
+                </div>
+                
+                <div style="font-size: 12px; color: #6b5840; font-weight: 600; margin: 16px 0 10px 0;">REQUIREMENTS</div>
+                <div class="requirement-item">
+                    <span class="requirement-text">45 hours community service</span>
+                    <span class="requirement-due">Due: Aug 13, 2026</span>
+                </div>
+                <div class="requirement-item">
+                    <span class="requirement-text">Apology letter</span>
+                    <span class="requirement-due">Due: Oct 13, 2026</span>
+                </div>
+            </div>
+
+            <!-- Upcoming Court Dates -->
+            <div class="card">
+                <div class="card-title">Upcoming Court Dates</div>
+                <div class="court-date">
+                    <div class="court-date-value">June 25, 2026</div>
+                    <div class="court-date-label">Non-appearance status review due to court</div>
+                </div>
+                <div class="court-date" style="background: #8b5a3c;">
+                    <div class="court-date-value">December 10, 2026</div>
+                    <div class="court-date-label">Court Review</div>
+                </div>
+                <div class="court-date" style="background: #6b4530;">
+                    <div class="court-date-value">January 12, 2027</div>
+                    <div class="court-date-label">Wardship til</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row: Education, Case Activity Timeline, Intake Assessment -->
+        <div class="grid">
+            <!-- Education -->
+            <div class="card">
+                <div class="card-title">Education</div>
+                <div class="detail-row">
+                    <span class="detail-label">School Contact</span>
+                    <span class="detail-value">Alicia F.</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Organization</span>
+                    <span class="detail-value">CCCOE</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">•••-•••-••••</span>
+                </div>
+                <div class="section-divider"></div>
+                <div style="font-size: 13px; color: #4a4a4a; line-height: 1.6;">
+                    <strong>Status:</strong> Emilio was enrolled at Pinole Valley High but is no longer attending due to non-attendance. He was promoted to 10th grade with a 0.25 GPA, completing only 10 out of 225 credits required for graduation. He found school difficult and struggled to focus. Previously attended Summit Tamalpais Charter School in middle school.
+                </div>
+            </div>
+
+            <!-- Case Activity Timeline -->
+            <div class="card" style="grid-column: span 2;">
+                <div class="card-title">Case Activity Timeline</div>
+                <div class="timeline" id="timeline">
+                    <!-- Most recent 5 items shown by default (reversed chronological order) -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">January 26, 2026</div>
+                        <div class="timeline-content">Drafted client roadmap</div>
+                        <div class="timeline-time">Time: 0.50 hours</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">January 26, 2026</div>
+                        <div class="timeline-content">Email contact at Laney re: Gateway to College program</div>
+                        <div class="timeline-time">Time: 0.25 hours</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">January 26, 2026</div>
+                        <div class="timeline-content">Spoke with client</div>
+                        <div class="timeline-time">Time: 0.50 hours</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">January 25, 2026</div>
+                        <div class="timeline-content">Text with client</div>
+                        <div class="timeline-time">Time: 0.25 hours</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">January 25, 2026</div>
+                        <div class="timeline-content">Debriefed attorney on intake call</div>
+                        <div class="timeline-time">Time: 0.50 hours</div>
+                    </div>
+
+                    <!-- Hidden older items -->
+                    <div class="timeline-item timeline-hidden">
+                        <div class="timeline-date">January 24, 2026</div>
+                        <div class="timeline-content">Intake call</div>
+                        <div class="timeline-time">Time: 1.25 hours</div>
+                    </div>
+
+                    <div class="timeline-item timeline-hidden">
+                        <div class="timeline-date">January 22, 2026</div>
+                        <div class="timeline-content">Upload case file</div>
+                        <div class="timeline-time">Time: 0.75 hours</div>
+                    </div>
+
+                    <div class="timeline-item timeline-hidden">
+                        <div class="timeline-date">January 22, 2026</div>
+                        <div class="timeline-content">Emilio & his mother spoke with Alicia F. at CCCOE. Was advised that he should be in a virtual classroom setting. His case is being moved to a supervisor due to the level of the charges.</div>
+                    </div>
+
+                    <div class="timeline-item timeline-hidden">
+                        <div class="timeline-date">January 21, 2026</div>
+                        <div class="timeline-content">Initial review</div>
+                        <div class="timeline-time">Time: 0.50 hours</div>
+                    </div>
+
+                    <div class="timeline-item timeline-hidden">
+                        <div class="timeline-date">January 20, 2026</div>
+                        <div class="timeline-content">Received probation report</div>
+                    </div>
+                </div>
+                <button class="expand-btn" onclick="toggleTimeline()">Show All Activity</button>
+                <button class="expand-btn" style="background: #6b4530; margin-top: 8px;" onclick="showAddActivityForm()">+ Add New Activity</button>
+                
+                <!-- Add Activity Form (hidden by default) -->
+                <div id="addActivityForm" style="display: none; margin-top: 16px; padding: 16px; background: #faf8f5; border-radius: 8px; border: 1px solid #e5e3dd;">
+                    <div style="font-size: 14px; font-weight: 600; color: #1f1f1f; margin-bottom: 12px;">Add New Activity</div>
+                    
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 12px; color: #6b5840; font-weight: 600; margin-bottom: 4px;">Date</label>
+                        <input type="date" id="activityDate" style="width: 100%; padding: 8px; border: 1px solid #e5e3dd; border-radius: 6px; font-size: 13px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 12px; color: #6b5840; font-weight: 600; margin-bottom: 4px;">Description</label>
+                        <textarea id="activityDescription" rows="3" style="width: 100%; padding: 8px; border: 1px solid #e5e3dd; border-radius: 6px; font-size: 13px; resize: vertical;" placeholder="Enter activity description..."></textarea>
+                    </div>
+                    
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 12px; color: #6b5840; font-weight: 600; margin-bottom: 4px;">Time (hours, optional)</label>
+                        <input type="number" id="activityTime" step="0.25" min="0" style="width: 100%; padding: 8px; border: 1px solid #e5e3dd; border-radius: 6px; font-size: 13px;" placeholder="e.g., 0.5">
+                    </div>
+                    
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="saveActivity()" style="flex: 1; background: #ab6b48; color: white; border: none; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">Save Activity</button>
+                        <button onclick="cancelActivity()" style="flex: 1; background: #e5e3dd; color: #4a4a4a; border: none; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intake Assessment -->
+            <div class="card">
+                <div class="card-title">Intake Assessment</div>
+                <div class="intake-note">
+                    Emilio is very bright, but I believe some of his challenges are stemming from his ADHD, and there are emotional external factors.
+                    <br><br>
+                    <strong>Strengths & Interests:</strong>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>Tech savvy - custom built his own PC</li>
+                        <li>Has monetized his gaming hobby (Roblox)</li>
+                        <li>Dream job is to be a police officer</li>
+                    </ul>
+                    <br>
+                    <strong>Goals & Concerns:</strong>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>Would like a work permit but unable due to grades</li>
+                        <li>Values his education but says he is struggling</li>
+                        <li>Would like a bank account to start saving money</li>
+                        <li>Concerned about being responsible with money</li>
+                        <li>Wants help with financial literacy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Information -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-title">Family Members</div>
+                <div class="family-member">
+                    <div class="family-name">Maria K. (Mother)</div>
+                    <div class="family-detail"><strong>Age:</strong> 37 (DOB: ••/••/••••)</div>
+                    <div class="family-detail"><strong>Phone:</strong> •••-•••-••••</div>
+                    <div class="family-detail"><strong>Email:</strong> mariae***@gmail.com</div>
+                    <div class="family-detail"><strong>Address:</strong> Richmond, CA 94806</div>
+                </div>
+
+                <div class="family-member">
+                    <div class="family-name">Isual C. (Father)</div>
+                    <div class="family-detail"><strong>Age:</strong> 37 (DOB: ••/••/••••)</div>
+                    <div class="family-detail"><strong>Address:</strong> San Francisco, CA 94134</div>
+                </div>
+
+                <div class="family-member">
+                    <div class="family-name">Camila C. (Sister)</div>
+                    <div class="family-detail"><strong>Age:</strong> 17 (DOB: ••/••/••••)</div>
+                </div>
+
+                <div class="family-member">
+                    <div class="family-name">Sophia C. (Sister)</div>
+                    <div class="family-detail"><strong>Age:</strong> 6 (DOB: ••/••/••••)</div>
+                </div>
+
+                <div class="family-member">
+                    <div class="family-name">Isaul C. (Brother)</div>
+                    <div class="family-detail"><strong>Age:</strong> 4 (DOB: ••/••/••••)</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Co-Responsibles</div>
+                <div class="family-member">
+                    <div class="family-name">Christopher D.</div>
+                    <div class="family-detail"><strong>Age:</strong> 17 (DOB: ••/••/••••)</div>
+                </div>
+
+                <div class="family-member">
+                    <div class="family-name">Peyton G.</div>
+                    <div class="family-detail"><strong>Age:</strong> 15 (DOB: ••/••/••••)</div>
+                </div>
+
+                <div class="family-member">
+                    <div class="family-name">Jalon A.</div>
+                    <div class="family-detail"><strong>Age:</strong> 17 (DOB: ••/••/••••)</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Basic Resources</div>
+                <div class="detail-row">
+                    <span class="detail-label">Housing</span>
+                    <span class="detail-value">✓ Lives with Mother</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Health Insurance</span>
+                    <span class="detail-value">✓ Medical</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Transportation</span>
+                    <span class="detail-value">✓ BART and bus</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Mobile Phone</span>
+                    <span class="detail-value">✓ Yes</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Computer</span>
+                    <span class="detail-value">✓ Desktop (self-built)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Internet</span>
+                    <span class="detail-value">✓ Yes</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">ID</span>
+                    <span class="detail-value">Passport (No DL/State ID)</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Health Notes</div>
+                <div style="font-size: 13px; color: #4a4a4a; line-height: 1.6;">
+                    In November 2025, Emilio was diagnosed with ADHD by his pediatrician. However, he was not prescribed medication, advised on treatment, or referred to a psychiatrist.
+                    <br><br>
+                    Attorney Karina J. noted that he was easily distracted during their conversation. The probation report and intake conversation show behaviors consistent with ADHD, including disengagement and phone use during class.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Referred By and Documents -->
+        <div class="grid">
+            <!-- Referred By -->
+            <div class="card" style="grid-column: span 2;">
+                <div class="card-title">Referred By</div>
+                <div class="detail-row">
+                    <span class="detail-label">Referral Date</span>
+                    <span class="detail-value">January 15, 2026</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Referral Agency</span>
+                    <span class="detail-value">Public Defender's Office</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Referred By</span>
+                    <span class="detail-value">Karina J.</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Contact</span>
+                    <span class="detail-value">•••-•••-••••</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value">kjohnsonlaw@outlook.com</span>
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div class="card" style="grid-column: span 2;">
+                <div class="card-title">Documents</div>
+                <div style="text-align: center; padding: 20px;">
+                    <input type="file" id="fileInput" multiple style="display: none;" onchange="handleFileUpload(event)">
+                    <button onclick="document.getElementById('fileInput').click()" style="background: #ab6b48; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Upload Documents
+                    </button>
+                    <div id="fileList" style="margin-top: 16px; text-align: left;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        let isExpanded = false;
+
+        function toggleTimeline() {
+            const hiddenItems = document.querySelectorAll('.timeline-hidden');
+            const button = document.querySelector('.expand-btn');
+            
+            isExpanded = !isExpanded;
+            
+            hiddenItems.forEach(item => {
+                item.style.display = isExpanded ? 'block' : 'none';
+            });
+            
+            button.textContent = isExpanded ? 'Show Recent Activity' : 'Show All Activity';
+        }
+
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            const fileList = document.getElementById('fileList');
+            
+            if (files.length === 0) return;
+            
+            // Create list of uploaded files
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const fileItem = document.createElement('div');
+                fileItem.style.cssText = 'background: #faf8f5; padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid #ab6b48;';
+                
+                const fileInfo = document.createElement('div');
+                fileInfo.style.cssText = 'font-size: 13px; color: #1f1f1f;';
+                
+                const fileName = document.createElement('div');
+                fileName.style.cssText = 'font-weight: 600; margin-bottom: 2px;';
+                fileName.textContent = file.name;
+                
+                const fileSize = document.createElement('div');
+                fileSize.style.cssText = 'font-size: 11px; color: #6b5840;';
+                fileSize.textContent = formatFileSize(file.size);
+                
+                fileInfo.appendChild(fileName);
+                fileInfo.appendChild(fileSize);
+                
+                const removeBtn = document.createElement('button');
+                removeBtn.textContent = '×';
+                removeBtn.style.cssText = 'background: #e5e3dd; color: #4a4a4a; border: none; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; font-size: 18px; line-height: 1;';
+                removeBtn.onclick = () => fileItem.remove();
+                
+                fileItem.appendChild(fileInfo);
+                fileItem.appendChild(removeBtn);
+                fileList.appendChild(fileItem);
+            }
+            
+            // Reset input
+            event.target.value = '';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        function showAddActivityForm() {
+            const form = document.getElementById('addActivityForm');
+            form.style.display = 'block';
+            
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('activityDate').value = today;
+        }
+
+        function cancelActivity() {
+            const form = document.getElementById('addActivityForm');
+            form.style.display = 'none';
+            
+            // Clear form fields
+            document.getElementById('activityDate').value = '';
+            document.getElementById('activityDescription').value = '';
+            document.getElementById('activityTime').value = '';
+        }
+
+        function saveActivity() {
+            const date = document.getElementById('activityDate').value;
+            const description = document.getElementById('activityDescription').value;
+            const time = document.getElementById('activityTime').value;
+
+            if (!date || !description) {
+                alert('Please enter both date and description');
+                return;
+            }
+
+            // Format the date
+            const dateObj = new Date(date + 'T00:00:00');
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = dateObj.toLocaleDateString('en-US', options);
+
+            // Create new timeline item
+            const timeline = document.getElementById('timeline');
+            const newItem = document.createElement('div');
+            newItem.className = 'timeline-item';
+            
+            let itemHTML = `
+                <div class="timeline-date">${formattedDate}</div>
+                <div class="timeline-content">${description}</div>
+            `;
+            
+            if (time) {
+                itemHTML += `<div class="timeline-time">Time: ${time} hours</div>`;
+            }
+            
+            newItem.innerHTML = itemHTML;
+
+            // Insert at the beginning (most recent)
+            timeline.insertBefore(newItem, timeline.firstChild);
+
+            // Close the form and clear it
+            cancelActivity();
+
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.style.cssText = 'background: #d4edda; color: #155724; padding: 12px; border-radius: 6px; margin-top: 12px; font-size: 13px; font-weight: 600;';
+            successMsg.textContent = 'Activity added successfully!';
+            document.ge
